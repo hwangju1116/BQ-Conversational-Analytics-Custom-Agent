@@ -19,11 +19,11 @@ from google.genai import types
 from pydantic import BaseModel
 
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("retail-a2a-server")
+logger = logging.getLogger("bq-a2a-server")
 
 app = FastAPI(
-    title="Retail BigQuery A2A Agent",
-    description="Google Gemini Enterprise A2A Protocol Compliant Retail Analytics Agent with A2UI Charts",
+    title="BigQuery Analytics A2A Agent",
+    description="Google Gemini Enterprise A2A Protocol Compliant BigQuery Analytics Agent with A2UI Charts",
     version="1.0.0",
 )
 
@@ -53,7 +53,7 @@ def serve_agent_card(request: Request):
             card = json.load(f)
     except Exception as e:
         logger.error(f"Failed to read agent.json: {e}")
-        return {"name": "Retail BigQuery Analytics Agent", "status": "active"}
+        return {"name": "BigQuery Analytics Custom Agent", "status": "active"}
 
     # Dynamic base URL resolution (supports Cloud Run & custom domains)
     proto = request.headers.get("x-forwarded-proto", request.url.scheme)
@@ -69,7 +69,7 @@ def serve_agent_card(request: Request):
 @app.get("/health")
 @app.get("/")
 def health_check():
-    return {"status": "ok", "service": "Retail BigQuery A2A Agent", "version": "1.0.0"}
+    return {"status": "ok", "service": "BigQuery Analytics A2A Agent", "version": "1.0.0"}
 
 
 @app.get("/v1/message:send")
@@ -252,7 +252,8 @@ def build_a2ui_chart_parts(raw_result: dict, question: str = "") -> List[Dict[st
     if not vega_spec:
         return []
 
-    surface_id = f"retail-surface-{uuid.uuid4().hex[:8]}"
+    # UUID 필수: 차트마다 고유 ID 필요 (지정 안할시 이전 차트 덮어씀)
+    surface_id = f"surface-{uuid.uuid4().hex[:8]}"
 
     begin_rendering = {
         "beginRendering": {
@@ -499,7 +500,7 @@ class QueryRequest(BaseModel):
 
 
 @app.post("/query")
-def query_retail_agent(req: QueryRequest):
+def query_agent(req: QueryRequest):
     result = client.ask(req.question)
     return {
         "status": "success",

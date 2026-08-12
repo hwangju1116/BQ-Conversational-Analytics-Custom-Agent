@@ -1,6 +1,6 @@
 {
   "name": "BigQuery Analytics Custom Agent",
-  "description": "리테일 유통 비즈니스 데이터(매출 실적, 매장 정보, 상품 마스터, 일별 재고, 고객 VOC)를 BigQuery에서 실시간 분석하는 Google A2A 기반 전문 분석 에이전트입니다.",
+  "description": "기업의 BigQuery 비즈니스 데이터(실적, 통계, 운영, 마스터, 고객 데이터 등)를 실시간 대화형으로 분석하고 인터랙티브 시각화 차트를 제공하는 Google A2A 기반 전문 분석 에이전트입니다.",
   "url": "https://retail-agent-service-pkg6p25epa-uc.a.run.app",
   "protocolVersion": "1.0",
   "version": "1.0.0",

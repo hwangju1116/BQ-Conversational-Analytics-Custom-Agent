@@ -1,6 +1,6 @@
-# 🏪 Retail BigQuery Analytics Agent (Google A2A & A2UI)
+# 📊 BigQuery Analytics Custom Agent (Google A2A & A2UI)
 
-리테일 유통 비즈니스 데이터(매출 실적, 매장 정보, 상품 마스터, 일별 재고, 고객 VOC)를 BigQuery에서 실시간 대화형으로 분석하고, **Google Gemini Enterprise**에 **A2UI 시각화 차트(VegaChart)**와 **데이터 표**를 함께 제공하는 Google A2A(Agent-to-Agent) 표준 기반 전문 분석 서비스입니다.
+기업의 BigQuery 비즈니스 데이터(실적, 통계, 운영, 마스터, 고객 데이터 등)를 실시간 대화형으로 분석하고, **Google Gemini Enterprise**에 **A2UI 시각화 차트(VegaChart)**와 **데이터 표**를 함께 제공하는 Google A2A(Agent-to-Agent) 표준 기반 전문 분석 서비스입니다.
 
 ---
 
@@ -23,8 +23,8 @@ flowchart LR
 1. **Google A2A 표준 프로토콜 완벽 지원**:
    * `POST /v1/message:send`, `POST /message:send`, `POST /` 등 Gemini Enterprise의 모든 호출 규격 지원
    * `GET /.well-known/agent.json`, `GET /extendedAgentCard` 에이전트 명세(Discovery) 제공
-2. **A2UI v0.8 인터랙티브 시각화 차트 (VegaChart)**:
-   * BigQuery에서 조회된 점포별/상품별 실적 데이터를 기반으로 **인터랙티브 막대 차트(Bar Chart)** 자동 생성
+2. **A2UI v0.8 AI 지능형 시각화 차트 (VegaChart)**:
+   * Gemini Flash AI 모델(`location="global"`)을 활용하여 질문 의도와 데이터에 맞는 **인터랙티브 꺾은선(Line), 막대(Bar), 도넛(Donut)** 등 최적의 차트를 동적으로 자동 생성
    * 턴마다 고유한 `surfaceId`를 동적 발급하여 이전 대화의 차트가 덮어씌워지지 않고 독립적으로 보존
 3. **완전 관리형 Text-to-SQL 및 보안 가드레일**:
    * 자연어 질의 ➔ BigQuery 표준 SQL 변환 ➔ DML/DDL 차단 및 읽기 전용(`SELECT`) 검증 ➔ 자동 실행
@@ -37,7 +37,6 @@ flowchart LR
 
 | 파일명 | 역할 및 설명 |
 | :--- | :--- |
-| **`.env`** | GCP 프로젝트, 리전, 에이전트 ID 등 통합 환경 변수 설정 파일 |
 | **`.env.example`** | 환경 변수 설정 템플릿 파일 |
 | **`config.py`** | `.env` 및 시스템 환경 변수를 로드하여 제공하는 중앙 설정 모듈 |
 | **`agent.json`** | Google A2A 표준 에이전트 명세서 (Cloud Run 배포 시 최신 URL 자동 반영) |

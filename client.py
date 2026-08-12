@@ -6,7 +6,7 @@ from google.cloud import geminidataanalytics
 
 import config
 
-logger = logging.getLogger("retail-client")
+logger = logging.getLogger("bq-analytics-client")
 
 
 class CustomRetailAnalyticsClient:
