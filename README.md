@@ -103,7 +103,12 @@ gcloud run deploy <SERVICE_NAME> \
 
 1. **Gemini Enterprise 콘솔** 접속 (`Assistants` > `Agents` 메뉴)
 2. `+ Add Agent` ➔ `Custom Agent (A2A)` 선택
-3. `agent.json` 내용을 Agent Card에 복사 붙여넣기
+3. `agent.json` 내용을 Agent Card에 복사 붙여넣기 (또는 배포된 Cloud Run URL 등록)
 
 ---
+
+## ⚠️ 면책 조항 (Disclaimer)
+
+> [!WARNING]
+> 본 저장소의 코드는 **데모 및 테스트(PoC) 목적**으로 제공됩니다. 실제 운영(Production) 환경 적용 시 발생하는 모든 문제(보안, 장애, 비용 등)에 대해 작성자는 책임을 지지 않으며, 실운영 적용 전 반드시 자체적인 보안 및 기능 검증을 거쳐야 합니다.
 
